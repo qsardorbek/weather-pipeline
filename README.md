@@ -20,7 +20,7 @@ start >> weather_forecast >> postgres_load >> end
 Collected fields: temperature, apparent temperature, humidity, is_day, precipitation,
 weather code and wind speed.
 
-A second DAG, `print_current_time`, is a small sample/test DAG.
+A second DAG, `print_current_time`, is a small sample DAG.
 
 ## Project layout
 
@@ -51,7 +51,7 @@ Requirements: Docker and Docker Compose.
    ```
 3. Open the Airflow UI at <http://localhost:8080>.
 4. Create two connections (Admin -> Connections):
-   - `weather_cast` (any type): in **Extra**, set
+   - `weather_cast`: in **Extra**, set
      `{"latitude": "41.31", "longitude": "69.24", "location": "Tashkent"}`
      (use your own coordinates and place name).
    - `postgres_weather` (Postgres): the database that will hold `weather_observations`.
@@ -60,5 +60,4 @@ Requirements: Docker and Docker Compose.
 ## Notes
 
 - `requirements.txt` must list any extra packages the scripts need (e.g. `requests`).
-- Data is written to the `weather_observations` table; re-running for the same
-  `(location, observed_at)` updates the existing row.
+- Re-running for the same `(location, observed_at)` updates the existing row.
